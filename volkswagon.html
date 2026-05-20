@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volkswagen | Das Auto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --vw-blue: #001e50;
+      --vw-light-blue: #00b0f0;
+      --vw-silver: #c8c8c8;
+      --vw-white: #ffffff;
+      --vw-dark: #0a0a0a;
+      --vw-gray: #f4f4f4;
+      --vw-mid-gray: #6b6b6b;
+      --accent: #00b0f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--vw-white);
+      color: var(--vw-blue);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 70px;
+      background: rgba(0, 30, 80, 0.97);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .vw-emblem {
+      width: 44px; height: 44px;
+      background: var(--vw-white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--vw-blue);
+      letter-spacing: -1px;
+    }
+
+    .nav-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--vw-white);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--vw-light-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--vw-white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero{
+    height: 100vh;
+
+    background:
+    linear-gradient(rgba(0,20,60,0.65),
+    rgba(0,20,60,0.65)),
+
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtDTYuagpfRu0PRI5qHMHWf7BXq8mSACPqLg&s');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+
+    .hero-grid{
+    position: absolute;
+    inset: 0;
+
+    background:
+      linear-gradient(rgba(0,20,60,0.55),
+      rgba(0,20,60,0.55)),
+
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeOJwI3TR6eC39a6owpDQXa94NkICvYwS3nQ&s');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.4;
+}
+
+    .hero-circle {
+      position: absolute;
+      right: -200px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 232, 240, 0) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes popup{
+  from{
+    transform:scale(.7);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px;
+      max-width: 800px;
+      animation: heroIn 1s ease forwards;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 40px; height: 2px;
+      background: var(--vw-light-blue);
+    }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--vw-white);
+      margin-bottom: 30px;
+    }
+
+    .hero-title span {
+      color: var(--vw-light-blue);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 50px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--vw-light-blue);
+      color: var(--vw-blue);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 40px;
+      transition: all 0.3s;
+    }
+
+    .hero-cta:hover {
+      background: var(--vw-white);
+      transform: translateX(6px);
+    }
+
+    .hero-cta .arrow { font-size: 20px; transition: transform 0.3s; }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 80px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: rgba(255, 255, 255, 0.522);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { width: 40px; }
+      50% { width: 70px; }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 80px; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px; height: 2px;
+      background: var(--vw-light-blue);
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--vw-blue);
+      margin-bottom: 24px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--vw-gray);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .about-rect {
+      position: absolute;
+      border-radius: 4px;
+    }
+
+    .about-rect.r1 {
+      width: 75%;
+      height: 80%;
+      background: var(--vw-blue);
+      top: 0; left: 0;
+    }
+
+    .about-rect.r2 {
+      width: 55%;
+      height: 55%;
+      background: var(--vw-light-blue);
+      bottom: 0; right: 0;
+      opacity: 0.9;
+    }
+
+    .about-inner {
+      position: absolute;
+      inset: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .about-stat-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 30px;
+      text-align: center;
+    }
+
+    .about-stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      color: var(--vw-white);
+      line-height: 1;
+    }
+
+    .about-stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--vw-mid-gray);
+      margin-bottom: 20px;
+    }
+
+    .advantages-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+
+    .adv-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--vw-blue);
+      background: rgba(0,176,240,0.1);
+      border-left: 3px solid var(--vw-light-blue);
+      padding: 8px 14px;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .pillar {
+      padding: 20px;
+      border-left: 3px solid var(--vw-light-blue);
+    }
+
+    .pillar-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      color: var(--vw-mid-gray);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ── CARS ── */
+    #cars {
+      background: var(--vw-blue);
+    }
+
+    #cars .section-title {
+      color: var(--vw-white);
+    }
+
+    .cars-intro {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 60px;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .car-card {
+      position: relative;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 30px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s;
+      group: true;
+    }
+
+    .car-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--vw-light-blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .car-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-6px);
+    }
+
+    .car-card:hover::before { transform: scaleX(1); }
+
+    .car-icon {
+      width: 60px; height: 60px;
+      background: rgba(0,176,240,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 24px;
+      transition: background 0.3s;
+    }
+
+    .car-card:hover .car-icon {
+      background: rgba(0,176,240,0.3);
+    }
+
+    .car-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vw-white);
+      margin-bottom: 6px;
+    }
+
+    .car-type {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-bottom: 16px;
+    }
+
+    .car-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .car-specs {
+      display: flex;
+      gap: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    .spec {
+      flex: 1;
+    }
+
+    .spec-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--vw-white);
+    }
+
+    .spec-key {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .car-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+
+    .car-link:hover { gap: 16px; }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--vw-light-blue);
+      padding: 60px 80px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {}
+
+    .stat-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--vw-blue);
+      line-height: 1;
+    }
+
+    .stat-desc {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      opacity: 0.7;
+      margin-top: 8px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--vw-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .contact-info { }
+
+    .contact-info p {
+      font-size: 16px;
+      color: var(--vw-mid-gray);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--vw-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      margin-bottom: 4px;
+    }
+
+    .contact-item-text span {
+      font-size: 15px;
+      color: var(--vw-mid-gray);
+    }
+
+    /* FORM */
+    .contact-form {
+      background: var(--vw-gray);
+      padding: 50px;
+    }
+
+    .form-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--vw-white);
+      border: 1px solid rgba(0,30,80,0.12);
+      padding: 14px 18px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      color: var(--vw-blue);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--vw-light-blue);
+    }
+
+    .form-group textarea { resize: none; height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--vw-blue);
+      color: var(--vw-white);
+      border: none;
+      padding: 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    .form-submit:hover { background: var(--vw-light-blue); color: var(--vw-blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #000d1f;
+      padding: 50px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--vw-light-blue); }
+
+    /* ── SUCCESS MESSAGE ── */
+    .success-msg {
+      display: none;
+      background: var(--vw-light-blue);
+      color: var(--vw-blue);
+      padding: 16px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* ── ABOUT MODAL ── */
+    .about-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 10, 30, 0.75);
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.3s ease;
+      overflow-y: auto;
+      padding: 60px 20px;
+    }
+
+    .about-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .about-modal {
+      background: var(--vw-white);
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      animation: slideUp 0.4s cubic-bezier(0.16,1,0.3,1);
+      border-top: 5px solid var(--vw-light-blue);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      background: var(--vw-blue);
+      padding: 40px 50px 36px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      color: var(--vw-white);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.2); }
+
+    .modal-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .modal-eyebrow::before {
+      content: ''; width: 28px; height: 2px;
+      background: var(--vw-light-blue);
+    }
+
+    .modal-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-white);
+      line-height: 0.95;
+      letter-spacing: 1px;
+    }
+
+    .modal-body {
+      padding: 50px;
+      overflow: hidden;
+    }
+
+    /* Modal content blocks */
+    .mb-section {
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(0,30,80,0.08);
+    }
+
+    .mb-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .mb-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vw-blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mb-h2::before {
+      content: '';
+      width: 4px; height: 22px;
+      background: var(--vw-light-blue);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .mb-h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+      margin: 20px 0 8px;
+      opacity: 0.75;
+    }
+
+    .mb-p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--vw-mid-gray);
+      margin-bottom: 12px;
+    }
+
+    .mb-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mb-list li {
+      background: rgba(0,176,240,0.08);
+      border-left: 3px solid var(--vw-light-blue);
+      padding: 8px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--vw-blue);
+    }
+
+    .mb-list.col li {
+      flex: 0 0 calc(50% - 4px);
+    }
+
+    .mb-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mb-tag {
+      background: var(--vw-blue);
+      color: var(--vw-white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 16px;
+    }
+
+    .mb-adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mb-adv {
+      background: var(--vw-gray);
+      border-top: 3px solid var(--vw-light-blue);
+      padding: 16px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--vw-blue);
+      letter-spacing: 0.5px;
+    }
+
+    .mb-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .mb-box {
+      background: var(--vw-gray);
+      padding: 24px;
+      border-left: 4px solid var(--vw-light-blue);
+    }
+
+    .mb-box-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vw-blue);
+      margin-bottom: 10px;
+    }
+
+    .mb-box ul {
+      list-style: none;
+    }
+
+    .mb-box ul li {
+      font-size: 14px;
+      color: var(--vw-mid-gray);
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(0,30,80,0.07);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mb-box ul li::before {
+      content: '›';
+      color: var(--vw-light-blue);
+      font-weight: 900;
+      font-size: 16px;
+    }
+    /* ── ABOUT MODAL RICH STYLES ── */
+
+    /* eyebrow label inside modal */
+    .mb-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mb-eyebrow::before {
+      content: '';
+      width: 22px; height: 2px;
+      background: var(--vw-light-blue);
+    }
+
+    /* ── TIMELINE ── */
+    .mb-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 20px;
+      border-left: 3px solid rgba(0,176,240,0.2);
+      padding-left: 28px;
+    }
+    .mb-tl-item {
+      position: relative;
+      padding-bottom: 28px;
+    }
+    .mb-tl-item:last-child { padding-bottom: 0; }
+    .mb-tl-item::before {
+      content: '';
+      position: absolute;
+      left: -36px; top: 8px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--vw-light-blue);
+      border: 3px solid var(--vw-white);
+      box-shadow: 0 0 0 2px var(--vw-light-blue);
+    }
+    .mb-tl-pill {
+      display: inline-block;
+      background: var(--vw-blue);
+      color: var(--vw-white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 8px;
+    }
+    .mb-tl-text {
+      font-size: 15px;
+      color: var(--vw-mid-gray);
+      line-height: 1.7;
+    }
+
+    /* ── INDIA CARDS ── */
+    .mb-india-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .mb-india-card {
+      background: var(--vw-gray);
+      border-top: 4px solid var(--vw-light-blue);
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .mb-india-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,30,80,0.1);
+    }
+    .mb-india-icon { font-size: 32px; margin-bottom: 12px; }
+    .mb-india-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+    }
+    .mb-india-sub {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vw-light-blue);
+      margin-top: 4px;
+    }
+    .mb-known-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mb-known-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,176,240,0.08);
+      border: 1px solid rgba(0,176,240,0.25);
+      padding: 8px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--vw-blue);
+    }
+    .mb-known-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--vw-light-blue);
+      flex-shrink: 0;
+    }
+
+    /* ── TECH CARDS ── */
+    .mb-tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .mb-tech-card {
+      background: var(--vw-blue);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mb-tech-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(0,176,240,0.08);
+    }
+    .mb-tech-badge {
+      display: inline-block;
+      background: var(--vw-light-blue);
+      color: var(--vw-blue);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .mb-tech-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-white);
+      margin-bottom: 10px;
+    }
+    .mb-tech-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .mb-tech-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mb-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+    }
+
+    /* ── EV SECTION ── */
+    .mb-ev-section {
+      background: linear-gradient(135deg, #001e50 0%, #003b99 100%);
+      margin: 0 -50px;
+      padding: 44px 50px;
+      border: none !important;
+    }
+    .mb-ev-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .mb-ev-pill {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(0,229,160,0.2);
+      padding: 18px 24px;
+      transition: background 0.2s;
+    }
+    .mb-ev-pill:hover { background: rgba(255,255,255,0.1); }
+    .mb-ev-bolt {
+      font-size: 24px;
+      background: rgba(0,229,160,0.15);
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .mb-ev-model {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-white);
+    }
+    .mb-ev-type {
+      font-size: 12px;
+      color: #00e5a0;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* ── SAFETY CHIPS ── */
+    .mb-safety-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mb-safety-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--vw-gray);
+      border-left: 4px solid var(--vw-light-blue);
+      padding: 12px 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--vw-blue);
+      flex: 0 0 calc(50% - 5px);
+    }
+
+    /* ── WORLD CARS GRID ── */
+    .mb-world-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .mb-world-card {
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px solid rgba(0,30,80,0.1);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .mb-world-card:hover {
+      border-color: var(--vw-light-blue);
+      transform: translateY(-3px);
+    }
+    .mb-world-icon { font-size: 28px; margin-bottom: 10px; }
+    .mb-world-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--vw-blue);
+    }
+    .mb-world-label {
+      font-size: 11px;
+      color: var(--vw-light-blue);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .mb-india-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.mb-india-card{
+    background: #f4f4f4;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    transition: 0.4s;
+    border-top: 4px solid #00b0f0;
+}
+
+.mb-india-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.mb-india-car-img{
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 3px solid #00b0f0;
+}
+
+.mb-india-name{
+    font-size: 30px;
+    font-weight: 800;
+    color: #001e50;
+    margin-bottom: 5px;
+    font-family: 'Barlow Condensed', sans-serif;
+}
+
+.mb-india-sub{
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00b0f0;
+    font-weight: 600;
+}
+
+
+
+
+
+
+.mb-world-grid{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.mb-world-card{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    background: #f4f4f4;
+    border-left: 6px solid #00b0f0;
+    border-radius: 18px;
+
+    padding: 20px;
+    transition: 0.4s;
+}
+
+.mb-world-card:hover{
+    transform: translateX(10px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.mb-world-img{
+    width: 280px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #00b0f0;
+}
+
+.mb-world-name{
+    font-size: 34px;
+    font-weight: 900;
+    color: #001e50;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-bottom: 10px;
+}
+
+.mb-world-label{
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00b0f0;
+    font-weight: 700;
+}
+
+
+
+.about-main-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #00b0f0;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="vw-emblem">VW</div>
+    <span class="nav-brand">Volkswagen</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="openAbout(event)">About</a></li>
+    <li><a href="#cars">Models</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Das Auto · Since 1937</div>
+    <h1 class="hero-title">Drive <span>The Future</span></h1>
+    <p class="hero-sub">Engineering excellence meets visionary design. Volkswagen crafts vehicles that move the world — and the people in it.</p>
+    <a href="#cars" class="hero-cta">Explore Models <span class="arrow">→</span></a>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    
+    <img 
+      src="https://media.istockphoto.com/id/1203255562/photo/classic-volkswagen-golf-on-a-street.jpg?s=612x612&w=0&k=20&c=0jlSCxH6BObLdA2qAz3-Nuquw1594AAgd7xn_FTChng="
+      alt="Volkswagen Golf"
+       class="about-main-img"
+        />
+    <div class="about-inner">
+      <div class="about-stat-card">
+        <div class="about-stat-num">87+</div>
+        <div class="about-stat-label">Years of Innovation</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">Born to Move<br>the World</h2>
+    <p>Founded in 1937, Volkswagen was created to build affordable cars for ordinary people. The company rose to global fame with the iconic Volkswagen Beetle — celebrated for its unique rounded design, simple engine, and millions of devoted owners worldwide.</p>
+    <p>In India, Volkswagen offers popular models like the Taigun, Virtus, and Tiguan, all known for German engineering precision, powerful turbo engines, top-tier safety, and premium interiors.</p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-title">TSI Engine</div>
+        <p>Combines turbocharging and direct fuel injection for superior power, mileage, and smooth driving.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">DSG Gearbox</div>
+        <p>Dual-clutch automatic transmission for lightning-fast gear shifts and effortless comfort.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">Safety First</div>
+        <p>Every car comes with airbags, ABS, ESC, reverse camera, and a strong body structure.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">Electric ID Series</div>
+        <p>Leading the EV revolution with the ID.3, ID.4, and ID. Buzz — zero emissions, full performance.</p>
+      </div>
+    </div>
+
+    <div class="about-advantages">
+      <div class="section-label" style="margin-top:36px;">Why Volkswagen</div>
+      <div class="advantages-list">
+        <div class="adv-item">✔ Good build quality</div>
+        <div class="adv-item">✔ Comfortable long drives</div>
+        <div class="adv-item">✔ Modern technology</div>
+        <div class="adv-item">✔ Strong road grip</div>
+        <div class="adv-item">✔ Premium feel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">150+</div>
+    <div class="stat-desc">Countries Worldwide</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">670K</div>
+    <div class="stat-desc">Employees Global</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">9M+</div>
+    <div class="stat-desc">Vehicles Per Year</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">#1</div>
+    <div class="stat-desc">European Auto Brand</div>
+  </div>
+</div>
+
+<!-- CARS -->
+<section id="cars">
+  <div class="section-label">Our Lineup</div>
+  <h2 class="section-title">Iconic<br>Models</h2>
+  <p class="cars-intro">From agile hatchbacks to bold SUVs and electric pioneers — there's a Volkswagen for every road, every story, every driver.</p>
+  <div class="cars-grid">
+
+    <div class="car-card">
+      <div class="car-icon">🚗</div>
+      <div class="car-name">Golf</div>
+      <div class="car-type">Hatchback</div>
+      <p class="car-desc">The legendary hatchback that defined a generation. Precision-engineered for urban agility and long-haul comfort.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">150hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">7.5s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">210km/h</div><div class="spec-key">Top Speed</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+    <div class="car-card">
+      <div class="car-icon">🚙</div>
+      <div class="car-name">Tiguan</div>
+      <div class="car-type">SUV</div>
+      <p class="car-desc">Germany's best-selling SUV. Built for families who refuse to compromise on performance or style.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">190hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">7.1s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">218km/h</div><div class="spec-key">Top Speed</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+    <div class="car-card">
+      <div class="car-icon">⚡</div>
+      <div class="car-name">ID.4</div>
+      <div class="car-type">Electric SUV</div>
+      <p class="car-desc">The electric revolution in an SUV body. Zero emissions, full power, and a range that takes you further.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">204hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">8.5s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">520km</div><div class="spec-key">Range</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+    <div class="car-card">
+      <div class="car-icon">🏎️</div>
+      <div class="car-name">Polo</div>
+      <div class="car-type">City Car</div>
+      <p class="car-desc">Small on size, massive on character. The Polo brings premium refinement to every corner of the city.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">110hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">9.5s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">196km/h</div><div class="spec-key">Top Speed</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+    <div class="car-card">
+      <div class="car-icon">🚐</div>
+      <div class="car-name">Multivan</div>
+      <div class="car-type">MPV / Van</div>
+      <p class="car-desc">The ultimate people mover, reimagined. Spacious, versatile, and packed with intelligent comfort features.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">204hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">9.0s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">7-seat</div><div class="spec-key">Capacity</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+    <div class="car-card">
+      <div class="car-icon">⚡</div>
+      <div class="car-name">ID.7</div>
+      <div class="car-type">Electric Saloon</div>
+      <p class="car-desc">The flagship electric saloon. Aerodynamic elegance meets intelligent technology and class-leading range.</p>
+      <div class="car-specs">
+        <div class="spec"><div class="spec-val">286hp</div><div class="spec-key">Power</div></div>
+        <div class="spec"><div class="spec-val">6.5s</div><div class="spec-key">0–100</div></div>
+        <div class="spec"><div class="spec-val">621km</div><div class="spec-key">Range</div></div>
+      </div>
+      <a href="#contact" class="car-link">Enquire Now →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Find<br>Your Drive</h2>
+    <p>Our team of dedicated specialists is ready to guide you to the perfect Volkswagen. Whether it's a test drive, financing, or a simple question — we're here for you.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Headquarters</strong>
+          <span>Berliner Ring 2, 38440 Wolfsburg, Germany</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Customer Care</strong>
+          <span>+49 5361 9-0</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>contact@volkswagen.de</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-item-text">
+          <strong>Working Hours</strong>
+          <span>Mon–Fri: 8:00am – 6:00pm CET</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Send a Message</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" id="fname"/>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Doe" id="lname"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="john@example.com" id="email"/>
+    </div>
+    <div class="form-group">
+      <label>Interested Model</label>
+      <select id="model">
+        <option value="">Select a model…</option>
+        <option>Golf</option>
+        <option>Tiguan</option>
+        <option>ID.4 (Electric)</option>
+        <option>Polo</option>
+        <option>Multivan</option>
+        <option>ID.7 (Electric)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us how we can help…" id="message"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Send Message →</button>
+    <div class="success-msg" id="successMsg">✓ Thank you! We'll be in touch within 24 hours.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Volkswagen © 2026</div>
+  <div class="footer-copy">Das Auto. The Car. For Everyone.</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cars">Models</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+</footer>
+
+<!-- ABOUT MODAL -->
+<div class="about-overlay" id="aboutOverlay" onclick="handleOverlayClick(event)">
+  <div class="about-modal" id="aboutModal">
+
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeAbout()">✕</button>
+      <div class="modal-eyebrow">Das Auto · Since 1937</div>
+      <div class="modal-title">About<br>Volkswagen</div>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- ① HISTORY -->
+      <div class="mb-section">
+        <div class="mb-eyebrow">Our Roots</div>
+        <div class="mb-h2">History</div>
+        <div class="mb-timeline">
+          <div class="mb-tl-item">
+            <div class="mb-tl-pill">1937</div>
+            <div class="mb-tl-text">Volkswagen was founded with a single mission — to build affordable, reliable cars for ordinary people everywhere.</div>
+          </div>
+          <div class="mb-tl-item">
+            <div class="mb-tl-pill">The Beetle</div>
+            <div class="mb-tl-text">The iconic Beetle took the world by storm with its unique rounded silhouette, simple mechanics, and timeless charm. Millions drove it for decades.</div>
+          </div>
+          <div class="mb-tl-item">
+            <div class="mb-tl-pill">Today</div>
+            <div class="mb-tl-text">From the Beetle to the electric ID series, Volkswagen continues to define what driving means for the modern world.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② INDIA -->
+      <div class="mb-section mb-india">
+        <div class="mb-eyebrow">Local Presence</div>
+        <div class="mb-h2">Volkswagen in India</div>
+        <p class="mb-p">Volkswagen sells several popular models in India, celebrated for German precision engineering and premium driving experience.</p>
+        <div class="mb-india-grid">
+
+         <div class="mb-india-card">
+
+    <img 
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS33QzxEEfImLaZiO1EkTTEAx2j1QjipGRNKQl3_HtmJgd-iKPW92riV0JX9PUUwSXjZG3klKyVzjC-PF31yfi6bqrE3bGBANyT3LYO_g&s"
+      alt="Volkswagen Taigun"
+      class="mb-india-car-img"
+    >
+
+    <div class="mb-india-name">Taigun</div>
+    <div class="mb-india-sub">Compact SUV</div>
+
+  </div>
+
+          <!-- VIRTUS -->
+  <div class="mb-india-card">
+
+    <img 
+      src="https://imgd.aeplcdn.com/1920x1080/n/cw/ec/144681/virtus-exterior-right-front-three-quarter-6.jpeg?isig=0&q=80&q=80"
+      alt="Volkswagen Virtus"
+      class="mb-india-car-img"
+    >
+
+    <div class="mb-india-name">Virtus</div>
+    <div class="mb-india-sub">Premium Sedan</div>
+
+  </div>
+
+
+         <div class="mb-india-card">
+
+    <img 
+      src="https://media.ed.edmunds-media.com/volkswagen/tiguan/2026/oem/2026_volkswagen_tiguan_4dr-suv_se_fq_oem_1_600.jpg"
+      alt="Volkswagen Tiguan"
+      class="mb-india-car-img"
+    >
+
+    <div class="mb-india-name">Tiguan</div>
+    <div class="mb-india-sub">Luxury SUV</div>
+
+  </div>
+
+        </div>
+        <div class="mb-known-strip">
+          <div class="mb-known-item"><span class="mb-known-dot"></span>German Engineering</div>
+          <div class="mb-known-item"><span class="mb-known-dot"></span>Safety</div>
+          <div class="mb-known-item"><span class="mb-known-dot"></span>Powerful Turbo Engines</div>
+          <div class="mb-known-item"><span class="mb-known-dot"></span>Premium Interiors</div>
+        </div>
+      </div>
+
+      <!-- ③ TECHNOLOGIES -->
+      <div class="mb-section">
+        <div class="mb-eyebrow">Under the Hood</div>
+        <div class="mb-h2">Volkswagen Technologies</div>
+        <div class="mb-tech-grid">
+          <div class="mb-tech-card">
+            <div class="mb-tech-badge">TSI</div>
+            <div class="mb-tech-title">TSI Engine</div>
+            <p class="mb-tech-desc">Turbocharged Stratified Injection combines turbocharging and direct fuel injection for a perfect balance of performance and efficiency.</p>
+            <div class="mb-tech-chips">
+              <span class="mb-chip">⚡ Power</span>
+              <span class="mb-chip">⛽ Mileage</span>
+              <span class="mb-chip">🌀 Smooth Driving</span>
+            </div>
+          </div>
+          <div class="mb-tech-card">
+            <div class="mb-tech-badge">DSG</div>
+            <div class="mb-tech-title">DSG Gearbox</div>
+            <p class="mb-tech-desc">The Direct-Shift Gearbox is a dual-clutch automatic transmission delivering lightning-fast shifts with no interruption in power flow.</p>
+            <div class="mb-tech-chips">
+              <span class="mb-chip">🔄 Fast Shifting</span>
+              <span class="mb-chip">🏁 Performance</span>
+              <span class="mb-chip">🛋 Comfort</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ ELECTRIC -->
+      <div class="mb-section mb-ev-section">
+        <div class="mb-eyebrow">Zero Emissions</div>
+        <div class="mb-h2" style="color:#fff;">Electric Cars</div>
+        <p class="mb-p" style="color:rgba(255,255,255,0.65);">Volkswagen is pioneering the electric revolution under the <strong style="color:#00e5a0;">ID series</strong> — combining zero emissions with full Volkswagen performance.</p>
+        <div class="mb-ev-pills">
+          <div class="mb-ev-pill">
+            <span class="mb-ev-bolt">⚡</span>
+            <div>
+              <div class="mb-ev-model">ID.4</div>
+              <div class="mb-ev-type">Electric SUV · 520km Range</div>
+            </div>
+          </div>
+          <div class="mb-ev-pill">
+            <span class="mb-ev-bolt">⚡</span>
+            <div>
+              <div class="mb-ev-model">ID. Buzz</div>
+              <div class="mb-ev-type">Electric Van · Icon Reborn</div>
+            </div>
+          </div>
+          <div class="mb-ev-pill">
+            <span class="mb-ev-bolt">⚡</span>
+            <div>
+              <div class="mb-ev-model">ID.3</div>
+              <div class="mb-ev-type">Electric Hatchback · Pure EV</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑤ SAFETY -->
+      <div class="mb-section">
+        <div class="mb-eyebrow">Your Protection</div>
+        <div class="mb-h2">Safety</div>
+        <p class="mb-p">Every Volkswagen is built around you. Standard safety equipment across the lineup includes:</p>
+        <div class="mb-safety-grid">
+          <div class="mb-safety-chip"><span>🛡</span> Airbags</div>
+          <div class="mb-safety-chip"><span>🛡</span> ABS Braking System</div>
+          <div class="mb-safety-chip"><span>🛡</span> Electronic Stability Control (ESC)</div>
+          <div class="mb-safety-chip"><span>🛡</span> Reverse Camera</div>
+          <div class="mb-safety-chip"><span>🛡</span> Strong Body Structure</div>
+        </div>
+      </div>
+
+      <!-- ⑥ FAMOUS CARS -->
+      <div class="mb-section">
+        <div class="mb-eyebrow">Global Icons</div>
+        <div class="mb-h2">Famous Volkswagen Cars Worldwide</div>
+        <div class="mb-world-grid">
+
+          <div class="mb-world-grid">
+
+  <!-- GOLF GTI -->
+  <div class="mb-world-card">
+
+    <img 
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt7mjI3JxTLlqGH8qdUV2RCpc4X5OgPaT2JQ&s"
+      alt="Golf GTI"
+      class="mb-world-img"
+    >
+
+    <div class="mb-world-name">Golf GTI</div>
+    <div class="mb-world-label">Hot Hatch Legend</div>
+
+  </div>
+
+  <!-- ARTEON -->
+  <div class="mb-world-card">
+
+    <img 
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRc4ThgTl156BCkawkBnIzLSYdsfiZ4G2LZg&s"
+      alt="Arteon"
+      class="mb-world-img"
+    >
+
+    <div class="mb-world-name">Arteon</div>
+    <div class="mb-world-label">Fastback Elegance</div>
+
+  </div>
+
+  <!-- TOUAREG -->
+  <div class="mb-world-card">
+
+    <img 
+      src="https://imgd.aeplcdn.com/664x374/cw/cars/discontinued/volkswagen/touareg-2012-2014.jpg?q=80"
+      alt="Touareg"
+      class="mb-world-img"
+    >
+
+    <div class="mb-world-name">Touareg</div>
+    <div class="mb-world-label">Flagship SUV</div>
+
+  </div>
+
+  <!-- JETTA -->
+  <div class="mb-world-card">
+
+    <img 
+      src="https://media.ed.edmunds-media.com/volkswagen/jetta-gli/2026/oem/2026_volkswagen_jetta-gli_sedan_autobahn_fq_oem_1_1280.jpg"
+      alt="Jetta"
+      class="mb-world-img"
+    >
+
+    <div class="mb-world-name">Jetta</div>
+    <div class="mb-world-label">Classic Sedan</div>
+
+  </div>
+
+</div>
+
+      <!-- ⑦ ADVANTAGES -->
+      <div class="mb-section" style="border-bottom:none;">
+        <div class="mb-eyebrow">Why Choose VW</div>
+        <div class="mb-h2">Advantages of Volkswagen Cars</div>
+        <div class="mb-adv-grid">
+          <div class="mb-adv">✔ Good Build Quality</div>
+          <div class="mb-adv">✔ Comfortable Long Drives</div>
+          <div class="mb-adv">✔ Modern Technology</div>
+          <div class="mb-adv">✔ Strong Road Grip</div>
+          <div class="mb-adv">✔ Premium Feel</div>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+  </div><!-- /about-modal -->
+</div><!-- /about-overlay -->
+
+<script>
+  function openAbout(e) {
+    e.preventDefault();
+    document.getElementById('aboutOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAbout() {
+    document.getElementById('aboutOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('aboutOverlay')) closeAbout();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeAbout();
+  });
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    if (!fname || !email) {
+      alert('Please fill in your name and email.');
+      return;
+    }
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+    ['fname','lname','email','model','message'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = '';
+    });
+  }
+</script>
+
+</body>
+</html>
